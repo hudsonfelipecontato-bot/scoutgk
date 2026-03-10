@@ -1,0 +1,19 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ "principal" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v3
+
+      - name: Criar APK
+        run: |
+          mkdir build
+          cp app_goleiro_afc_v19.html build/index.html
+          echo "APK criado (simulação)"
